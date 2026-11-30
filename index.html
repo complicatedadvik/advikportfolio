@@ -134,11 +134,13 @@ h2.in .w i{transform:none}
 @media(max-width:800px){.mol{width:130vw;right:-35vw;top:6vh;opacity:.5}.card .mol2{width:100%;right:-20%}}
 #bgv{opacity:0;transition:opacity 1.6s ease}body.car #bgv{opacity:1}
 .hero{pointer-events:none}
-.mol{display:block;width:min(48vw,760px);aspect-ratio:1;top:6vh;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;pointer-events:auto;cursor:grab;touch-action:pan-y}
-.card .mol2{display:block;width:70%;aspect-ratio:1;right:-4%;top:-8%;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.mol{display:block;width:min(48vw,760px);aspect-ratio:1;top:6vh;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;pointer-events:auto;cursor:default;touch-action:pan-y}
+.card .mol2{display:block;width:70%;aspect-ratio:1;right:-4%;top:-8%;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;pointer-events:auto;cursor:default;touch-action:pan-y}
 @media(max-width:800px){.mol{width:104vw;right:-20vw;top:8vh;opacity:.6}.card .mol2{width:90%;right:-14%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}h1 .l span{transform:none}#load{display:none}html{scroll-behavior:auto}}
 
+/* hide the system cursor on mouse devices; the dot and ring replace it */
+@media(hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none!important}}
 /* ===== phone layout ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 @media(max-width:800px){
@@ -482,7 +484,7 @@ function MolGL(cv,o){
   R=[c1,0,s1,s2*s1,c2,-s2*c1,-c2*s1,s2,c2*c1];zoom=Math.min(W,H)/o.k;
   var best=-1,bw=1e9;
   if(mp&&!drag)A.forEach(function(a,i){var p=a.p,dx=R[0]*p[0]+R[1]*p[1]+R[2]*p[2],dy=R[3]*p[0]+R[4]*p[1]+R[5]*p[2],dz=R[6]*p[0]+R[7]*p[1]+R[8]*p[2],w=Math.max(.5,60-dz),k=60/w,sx=W/2+dx*zoom*k,sy=H/2-dy*zoom*k,rp=RA[a.e]*zoom*k*1.3;if(Math.hypot(sx-mp[0],sy-mp[1])<rp&&w<bw){bw=w;best=i}});
-  setHover(best);cv.style.cursor=best>=0?'pointer':(drag?'grabbing':'grab');
+  setHover(best);cv.style.cursor='default';
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   gl.useProgram(pC);setU(uC);gl.bindVertexArray(vaoC);gl.drawElementsInstanced(gl.TRIANGLES,cy.i.length,gl.UNSIGNED_SHORT,0,B.length);
   gl.useProgram(pS);setU(uS);gl.bindVertexArray(vaoS);gl.drawElementsInstanced(gl.TRIANGLES,sp.i.length,gl.UNSIGNED_SHORT,0,A.length);
@@ -491,7 +493,7 @@ function MolGL(cv,o){
  return true;
 }
 var gok=!!document.createElement('canvas').getContext('webgl2'),MM=gok?MolGL:Mol;
-MM(document.getElementById('m1'),{k:11.5,hint:true});
+MM(document.getElementById('m1'),{k:11.5,hint:false});
 })();
 if(false){
 var nv=document.querySelector('nav'),ls=scrollY,v=0,dir=1,mqx=0,mqw=0,tx=0,ty=0,
