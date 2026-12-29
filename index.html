@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advik Kenjale</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23000'/%3E%3Ctext x='16' y='24' text-anchor='middle' font-family='monospace' font-weight='700' font-size='23' fill='%23fff'%3E?%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Advik Kenjale. A new creation, releasing soon.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#171717;--mute:#666;--hot:#2563eb}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141414;--ink:#eee;--mute:#999;--hot:#60a5fa}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 'JetBrains Mono',ui-monospace,monospace}
+main{min-height:100vh;max-width:680px;margin:0 auto;padding:24px;display:grid;gap:14px;align-content:center}
+.box{position:relative;padding:26px;--l:linear-gradient(var(--ink),var(--ink));background:var(--l) top left/0 2px,var(--l) top right/2px 0,var(--l) bottom right/0 2px,var(--l) bottom left/2px 0;background-repeat:no-repeat;animation:draw 1.4s ease-in-out forwards}
+@keyframes draw{25%{background-size:100% 2px,2px 0,0 2px,2px 0}50%{background-size:100% 2px,2px 100%,0 2px,2px 0}75%{background-size:100% 2px,2px 100%,100% 2px,2px 0}100%{background-size:100% 2px,2px 100%,100% 2px,2px 100%}}
+.box>*{position:relative;animation:fade .8s ease .7s backwards}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.box::before{content:"";position:absolute;inset:2px;background:radial-gradient(var(--hot) 1px,transparent 1.5px) 0 0/16px 16px;-webkit-mask:radial-gradient(130px at var(--x,-200px) var(--y,-200px),#000,transparent);mask:radial-gradient(130px at var(--x,-200px) var(--y,-200px),#000,transparent);opacity:.45;pointer-events:none}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.3;min-height:2.6em;margin:8px 0}
+.cur{display:inline-block;width:.5em;height:1em;background:var(--hot);vertical-align:-.12em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+p{color:var(--mute)}
+a.box{display:flex;justify-content:space-between;color:var(--ink);text-decoration:none;font-weight:700}
+a.box::after{content:"";position:absolute;inset:2px;background:var(--hot);opacity:.14;transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+a.box:hover::after,a.box:focus-visible::after{transform:scaleX(1)}
+a.box span:last-child{transition:transform .3s}
+a.box:hover span:last-child{transform:translate(4px,-4px)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.box{background-size:100% 2px,2px 100%,100% 2px,2px 100%}}
+</style>
+</head>
+<body>
+<div id="root"><main><div class="box">Advik Kenjale. A new creation is releasing soon.</div><a class="box" href="https://www.linkedin.com/in/advikkenjale/">LinkedIn</a></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+(function(){
+if(!window.React||!window.ReactDOM)return;
+const h=React.createElement,{useState,useEffect}=React;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LINE='A new creation is on the way.';
+
+function Title(){
+  const [n,setN]=useState(calm?LINE.length:0);
+  useEffect(()=>{
+    if(n>=LINE.length)return;
+    const t=setTimeout(()=>setN(n+1),55);
+    return ()=>clearTimeout(t);
+  },[n]);
+  return h('h1',{'aria-label':LINE},LINE.slice(0,n),h('span',{className:'cur','aria-hidden':true}));
+}
+
+function App(){
+  useEffect(()=>{
+    const move=e=>document.querySelectorAll('.box').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--x',(e.clientX-r.left)+'px');
+      el.style.setProperty('--y',(e.clientY-r.top)+'px');
+    });
+    addEventListener('pointermove',move);
+    return ()=>removeEventListener('pointermove',move);
+  },[]);
+  return h('main',null,
+    h('div',{className:'box'},h('p',null,'Advik Kenjale'),h(Title),h('p',null,'Releasing soon.')),
+    h('a',{className:'box',href:'https://www.linkedin.com/in/advikkenjale/',target:'_blank',rel:'noopener noreferrer'},h('span',null,'Follow along on LinkedIn'),h('span',{'aria-hidden':true},'↗')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>
+</body>
+</html>
